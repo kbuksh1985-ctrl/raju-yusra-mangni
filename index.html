@@ -138,7 +138,7 @@ let t0=0,cur=-1,done=false;const gate=$('#gate');
 function show(i){if(i==cur)return;cur=i;pages.forEach((p,j)=>p.classList.toggle('on',i==j));$('#hint').classList.toggle('show',i>=0&&i<N-1)}
 function frame(t){const p=sc.scrollTop/sc.clientHeight;let k=1;
  if(t0&&!done){k=Math.min((t-t0)/(calm?1:4300),1);const e=Math.max(0,(k-.3)/.7),z=e*e*(3-2*e);gate.style.transform=`scale(${1+2.6*z})`;gate.style.opacity=1-Math.max(0,(e-.55)/.45);if(k>=1){done=true;gate.remove()}}
- const intro=t0?(done?1:.62+.38*Math.pow(Math.max(0,(k-.2)/.8),.8)):.62;
+ const intro=t0?(done?1:.62+.38*Math.pow(Math.min(1,Math.max(0,(k-.2)/.48)),.8)):.62;
  S.forEach((s,i)=>{const d=p-i,a=Math.max(0,1-Math.abs(d)*1.25),o=i<p?Math.min(1,a*1.4):(i==Math.ceil(p)?1:a);const vis=Math.abs(d)<.999;s.style.visibility=vis?'visible':'hidden';if(vis){s.style.zIndex=N-i;s.style.opacity=d>0?Math.max(0,1-d*1.35):1;s.style.transform=`scale(${(d>0?1+d*.5:1+.08*-d)*(i==0?intro:1)})`}});
  const i=Math.round(p);if(t0&&(done||k>.72))show(Math.abs(p-i)<.32?i:-1);
  if(!calm)fx(t,i);requestAnimationFrame(frame)}
